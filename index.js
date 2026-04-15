@@ -32,6 +32,7 @@ app.get('/liveness', (req, res) => {
   }
 })
 
+//PDF upload route
 app.post('/upload', upload.single("pdfUpload"), async (req, res) => {
   try {
     if (!req.file) {
@@ -71,6 +72,7 @@ app.post('/upload', upload.single("pdfUpload"), async (req, res) => {
   }
 })
 
+//PDF fetch route
 app.get("/file/id/:id", async (req, res) => {
   try {
     const bucket = getBucket();
