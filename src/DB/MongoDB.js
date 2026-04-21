@@ -10,7 +10,7 @@ async function connectMongoDB(dbName='') {
     try {
         const client = new MongoClient(uri)
         await client.connect();
-        db = client.db()
+        db = dbName ? client.db(dbName) : client.db()
         console.log(typeof db, db.constructor.name);
         console.log('MongoDB connected successfully.')
         return db
